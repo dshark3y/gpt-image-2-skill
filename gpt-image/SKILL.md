@@ -26,6 +26,8 @@ The scripts read `OPENAI_API_KEY` from the environment. Two ways to provide it:
 
 An already-exported shell variable takes precedence over `.env`, so both can coexist. If neither is present, the scripts exit with a clear error — remind the user to pick one.
 
+On non-UTF-8 consoles (e.g. Windows GBK), prefix commands with `PYTHONUTF8=1`.
+
 ## Two Scripts
 
 | Script | Purpose | When to use |
@@ -42,7 +44,7 @@ An already-exported shell variable takes precedence over `.env`, so both can coe
 ## generate.py — Full Reference
 
 ```bash
-uv run <SKILL_DIR>/scripts/generate.py \
+PYTHONUTF8=1 uv run <SKILL_DIR>/scripts/generate.py \
   --prompt "Your prompt here" \
   --output /path/to/output.png \
   --size 1024x1536 \
@@ -68,7 +70,7 @@ When `--n` > 1, outputs are saved as `output_1.png`, `output_2.png`, etc.
 ## edit.py — Full Reference
 
 ```bash
-uv run <SKILL_DIR>/scripts/edit.py \
+PYTHONUTF8=1 uv run <SKILL_DIR>/scripts/edit.py \
   --prompt "Your edit instruction" \
   --images input1.png input2.png \
   --output /path/to/output.png \
