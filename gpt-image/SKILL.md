@@ -26,6 +26,8 @@ The scripts read `OPENAI_API_KEY` from the environment. Two ways to provide it:
 
 An already-exported shell variable takes precedence over `.env`, so both can coexist. If neither is present, the scripts exit with a clear error — remind the user to pick one.
 
+Set `OPENAI_BASE_URL` to route through a proxy or compatible endpoint. The scripts use [openai-python](https://github.com/openai/openai-python), which auto-reads both env vars — see that repo for the full list.
+
 ## Two Scripts
 
 | Script | Purpose | When to use |
