@@ -74,6 +74,14 @@ cp gpt-image/.env.example gpt-image/.env
 
 The scripts look for a shell-exported `OPENAI_API_KEY` first and fall back to `.env`. Both can coexist; the shell export wins. `.env` is gitignored so your key won't end up in commits.
 
+**Optional — custom API endpoint.** To route requests through a proxy, gateway, or OpenAI-compatible endpoint, set `OPENAI_BASE_URL` (via shell export or `.env`, same as the key):
+
+```bash
+export OPENAI_BASE_URL="https://your-gateway.example.com/v1"
+```
+
+The scripts use the official [openai-python](https://github.com/openai/openai-python) SDK, which reads both `OPENAI_API_KEY` and `OPENAI_BASE_URL` from the environment automatically. See that repo for the full list of supported environment variables.
+
 **3. Done.** First invocation triggers `uv` to install `openai` (takes a couple of seconds). Every subsequent run is instant.
 
 ## Usage
